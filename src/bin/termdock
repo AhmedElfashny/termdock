@@ -1,0 +1,12 @@
+#!/usr/bin/python3 -PB
+import os
+import sys
+
+# add the application's own library folder without touching PYTHONPATH,
+# so that terminals opened inside TermDock keep a clean environment
+root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, os.path.join(root, "lib"))
+
+from termdock.__main__ import main  # noqa: E402
+
+sys.exit(main())
